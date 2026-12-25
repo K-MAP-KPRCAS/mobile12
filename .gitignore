@@ -8,6 +8,15 @@
 **/.flutter-plugins-dependencies
 *.cache.dill*
 
+# Node / Expo / Python
+**/node_modules/
+**/.expo/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.env
+!**/.env.example
+
 # Session logs stay local; the folder is kept via .gitkeep
 *.log
 !**/.gitkeep

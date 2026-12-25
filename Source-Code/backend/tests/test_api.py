@@ -106,3 +106,33 @@ def test_machine_service_breakdown_flow():
     d_resp = client.get("/api/v1/dashboard/summary", headers=admin_h)
     assert d_resp.status_code == 200
     assert d_resp.json()["total_machines"] >= 4
+
+    # Notifications
+    n_resp = client.get("/api/v1/notifications", headers=admin_h)
+    assert n_resp.status_code == 200
+    assert isinstance(n_resp.json(), list)
+
+    # Offline batch sync
+    sync_resp = client.post(
+        "/api/v1/sync/batch",
+        json={
+            "operations": [
+                {
+                    "client_op_id": "op-1",
+                    "entity_type": "service_records",
+                    "entity_id": "66666666-6666-6666-6666-666666666661",
+                    "operation": "upsert",
+                    "payload": {
+                        "machine_id": machine_id,
+                        "service_date": date.today().isoformat(),
+                        "description": "Offline synced inspection.",
+                        "cost": 25.0,
+                    },
+                    "client_updated_at": "2026-12-25T10:00:00Z",
+                }
+            ]
+        },
+        headers=tech_h,
+    )
+    assert sync_resp.status_code == 200
+    assert "op-1" in sync_resp.json()["applied_ids"]
