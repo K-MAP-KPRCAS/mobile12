@@ -17,7 +17,18 @@ Command: `cd Source-Code\mobile; npx tsc --noEmit`
 Command: `cd Source-Code\mobile; npx expo export --platform android --output-dir .expo-verify-dist`
 - **Result:** Exit code 0 (`Android Bundled 32095ms index.ts (1100 modules)` -> 3.4 MB Hermes bytecode bundle).
 
-## 4. Live Server Verification
-- FastAPI (`http://127.0.0.1:8000/health`): Returned HTTP 200 (`{"status":"ok","demo_mode":true}`).
-- Expo Web (`http://localhost:8081`): Returned HTTP 200.
-- *Note on interactive browser/Android emulator preview:* Chrome DevTools remote debugging was not enabled on the host Chrome profile, and `adb` / Android SDK was not installed in PATH on this machine, so interactive UI screenshots and native EAS cloud APK/AAB builds require running on a host with Chrome remote debugging or `npx eas login` + `npx eas build`.
+## 4. Live Mobile UI Verification & Screenshots
+Verified live against FastAPI (`http://127.0.0.1:8000`) and Expo Web (`http://localhost:8081`) in headless Chrome at mobile viewport `390x844`:
+- **Console / Page Errors:** `0`
+- **Captured Screenshots (`assets/screenshots/`):**
+  - `01-login.png` — Sign In & Quick Demo Access
+  - `02-dashboard.png` — Workshop Dashboard (KPIs, Overdue & Due-Today Services, Breakdown Alerts)
+  - `03-machines.png` — Machine Inventory, Search & Status Filters
+  - `04-machine-detail.png` — Machine Specs, Service History & Breakdown History
+  - `05-services.png` — Service History & Filters
+  - `06-breakdowns.png` — Breakdown Reports & Priority Tracking
+  - `07-reports.png` — Maintenance Expenses, Availability & Top Cost Machines
+  - `08-profile.png` — Account Details, Sync & Team Role Management
+
+## 5. Remaining External Account Step (EAS Cloud Builds)
+- `npx eas-cli whoami` returned `Not logged in`, and `adb` / local Android SDK is not installed on this host. To generate the `.apk` and `.aab` binaries in `apk/`, sign in with `npx eas login` inside `Source-Code/mobile` and run `npx eas build -p android --profile preview` (APK) and `--profile production` (AAB).
