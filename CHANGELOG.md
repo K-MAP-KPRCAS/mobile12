@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ec5b49f] - 2026-12-25 16:19:21 IST
+
+- **Progression**: `cb70fe5` --> `1a36807` --> `ec5b49f`
+- **Old Commit Hash**: `cb70fe5`
+- **New Commit Hash**: `ec5b49f`
+- **Timestamp (IST)**: `2026-12-25 16:19:21 IST`
+- **Commit Message**: `chore: update mobile app configuration`
+
+### Progression Summary
+Updated the Expo mobile app configuration with an EAS project identifier.
+Added the project identifier under the app's extra configuration section.
+The change enables EAS commands to associate the app with its configured project.
+No source code or dependency files were changed in this commit.
+
+### Keylogger Report
+The newest keylogger log predates this Expo configuration update.
+No matching keylogger activity was recorded for editing app.json or EAS configuration.
+The staged change is limited to one mobile app configuration file.
+The keylogger report therefore records no direct comparison to this commit.
+
+---
+
 ## [cb70fe5] - 2026-12-25 15:38:20 IST
 
 - **Progression**: `54865fd` --> `68ff519` --> `cb70fe5`
