@@ -4,6 +4,22 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [cb70fe5] - 2026-12-25 15:38:20 IST
+
+- **Progression**: `54865fd` --> `68ff519` --> `cb70fe5`
+- **Old Commit Hash**: `54865fd` (changelog commit: `68ff519`)
+- **New Commit Hash**: `cb70fe5`
+- **Timestamp (IST)**: `2026-12-25 15:38:20 IST`
+- **Commit Message**: `test: capture live mobile UI screenshots and update testing report`
+
+### Progression Summary
+Verified live mobile-viewport UI across all 8 screens against the running FastAPI backend with zero console errors. Captured 8 screenshots into assets/screenshots/ and updated TESTING_REPORT.md.
+
+### Keylogger Report
+Keylogger logs in setup/keylogger/Windows/logs predate this automated Playwright verification and screenshot capture run.
+
+---
+
 ## [54865fd] - 2026-12-25 15:05:18 IST
 
 - **Progression**: `8186caf` --> `562c6df` --> `54865fd`
